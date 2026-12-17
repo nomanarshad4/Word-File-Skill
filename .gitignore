@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Temporary OpenXML build folders & scratch outputs
+build_*_pkg/
+build_pkg/
+tmp/
+temp/
+
+# Microsoft Office temporary lock files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
