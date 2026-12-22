@@ -1,8 +1,6 @@
 # Word-File-Skill
 
-> **Zero external Node.js packages required — builds OpenXML `.docx` documents natively with Node.js and Windows PowerShell.**
-
-Word-File-Skill is an AI agent skill and script toolkit that turns lab briefs and source code into submission-ready Microsoft Word (`.docx`) reports, high-resolution code/output/diagram cards, and editorial PowerPoint (`.pptx`) decks.
+Word-File-Skill is an AI agent skill and script toolkit that turns lab briefs and source code into submission ready Microsoft Word (`.docx`) reports, high resolution code/output/diagram cards, and editorial PowerPoint (`.pptx`) decks.
 
 ## Table of Contents
 
