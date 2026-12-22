@@ -16,8 +16,8 @@ Word-File-Skill is an AI agent skill and script toolkit that turns lab briefs an
 The workflow runs in five stages:
 
 1. **Workspace Setup** — Organizes each lab into `code/`, `screenshots/`, `documents/`, and `scripts/`.
-2. **Clean Source Code** — Writes and tests comment-free source files before generating any visuals.
-3. **Card Rendering** — Generates syntax-highlighted VS Code cards (auto-split at function boundaries with continuous line numbers), terminal outputs, browser previews, tree/heap diagrams, or EMU8086 register frames.
+2. **Clean Source Code** — Writes and tests comment free source files before generating any visuals.
+3. **Card Rendering** — Generates syntax highlighted VS Code cards (auto-split at function boundaries with continuous line numbers), terminal outputs, browser previews, tree/heap diagrams, or EMU8086 register frames.
 4. **OpenXML Build & Packaging** — Generates raw OpenXML files via `tools/docx-builder.js` (Times New Roman, `#000000`, US Letter, `0.75 in` margins, zero borders, zero dashes) and packages them safely with `tools/pack-docx.ps1`.
 5. **Automated Verification** — Validates the final `.docx` with `tools/verify-docx.ps1` for zero dashes, zero borders, zero headers/footers, valid fonts, and exact embedded media count.
 
@@ -27,7 +27,7 @@ Each combined `.docx` file contains three sections:
 
 - **Page 1: Cover Page** — Centered university and degree headers, `2.75 × 2.75 in` emblem (`assets/logo.jpeg`), and submission metadata.
 - **Part I: Lab Report** — `1. Objectives`, `2. Theory` (with borderless Summary Table), and `3. Conclusion`.
-- **Part II: Lab Tasks** — Class and Home Tasks with objectives, step-by-step solutions, auto-scaled code/output cards, and optional diagrams.
+- **Part II: Lab Tasks** — Class and Home Tasks with objectives, step-by-step solutions, auto scaled code/output cards, and optional diagrams.
 
 ## Project Structure
 
