@@ -1,169 +1,87 @@
 # Word-File-Skill
 
-An AI Agent Skill and lightweight toolkit for automatically generating clean, formatted **Microsoft Word (`.docx`) lab reports**, high-resolution **code/output/diagram screenshot cards**, and **editorial PowerPoint (`.pptx`) decks** — with zero external Node.js packages and automated quality verification.
+> **Zero external Node.js packages required — builds OpenXML `.docx` documents natively with Node.js and Windows PowerShell.**
 
-Built to turn raw lab manuals and source code into submission-ready `.docx` files across **Data Structures & Algorithms (C++)**, **Computer Organization & Assembly Language (8086 / EMU8086)**, and **Web Technologies (HTML, CSS, Bootstrap, JavaScript, PHP)**.
+Word-File-Skill is an AI agent skill and script toolkit that turns lab briefs and source code into submission-ready Microsoft Word (`.docx`) reports, high-resolution code/output/diagram cards, and editorial PowerPoint (`.pptx`) decks.
 
----
+## Table of Contents
 
-## Visual Preview & Reference Images
+- [How It Works](#how-it-works)
+- [Output Structure](#output-structure)
+- [Project Structure](#project-structure)
+- [Quick Start](#quick-start)
+- [Supported Subjects](#supported-subjects)
+- [Requirements](#requirements)
 
-> [!NOTE]
-> **Reference Images Coming Next:** Add your generated Word file preview screenshots into the [`assets/`](./assets/) folder using the filenames below so GitHub visitors can visually see how the skill builds the Word document and every component added to it.
+## How It Works
 
-### 1. How the Skill Works (End-to-End Pipeline)
+The workflow runs in five stages:
 
-```text
-Assignment Brief ──▶ Clean Source Code ──▶ Rendered Code/Output Cards ──▶ OpenXML .docx Build ──▶ Automated Verification
-                     (comment-free)        (VS Code / Terminal / EMU)      (docx-builder.js)       (verify-docx.ps1)
-```
+1. **Workspace Setup** — Organizes each lab into `code/`, `screenshots/`, `documents/`, and `scripts/`.
+2. **Clean Source Code** — Writes and tests comment-free source files before generating any visuals.
+3. **Card Rendering** — Generates syntax-highlighted VS Code cards (auto-split at function boundaries with continuous line numbers), terminal outputs, browser previews, tree/heap diagrams, or EMU8086 register frames.
+4. **OpenXML Build & Packaging** — Generates raw OpenXML files via `tools/docx-builder.js` (Times New Roman, `#000000`, US Letter, `0.75 in` margins, zero borders, zero dashes) and packages them safely with `tools/pack-docx.ps1`.
+5. **Automated Verification** — Validates the final `.docx` with `tools/verify-docx.ps1` for zero dashes, zero borders, zero headers/footers, valid fonts, and exact embedded media count.
 
-<!-- Replace with your pipeline / generated output overview image once added to assets/ -->
-<!-- ![How Word-File-Skill Works](./assets/preview-workflow.png) -->
-*Reference image slot: `assets/preview-workflow.png` — End-to-end showcase of the skill generating a complete Word document.*
+## Output Structure
 
-### 2. What Gets Added Inside the Generated Word File (`.docx`)
+Each combined `.docx` file contains three sections:
 
-Every generated Word document follows a strict, consistent academic layout (pure black `#000000` **Times New Roman**, US Letter, `0.75 in` margins, single line spacing, zero borders, zero headers/footers, and zero dashes):
+- **Page 1: Cover Page** — Centered university and degree headers, `2.75 × 2.75 in` emblem (`assets/logo.jpeg`), and submission metadata.
+- **Part I: Lab Report** — `1. Objectives`, `2. Theory` (with borderless Summary Table), and `3. Conclusion`.
+- **Part II: Lab Tasks** — Class and Home Tasks with objectives, step-by-step solutions, auto-scaled code/output cards, and optional diagrams.
 
-| Section in Generated `.docx` | What This Skill Adds Automatically | Reference Image Slot |
-| :--- | :--- | :--- |
-| **Page 1: Cover Page** | Zero-table centered design with ALL CAPS underlined university & degree headers (`18pt`), centered `2.75 × 2.75 in` emblem (`logo.jpeg`), and underlined metadata labels (`Submitted To`, `Submitted By`, `Roll No`, `Subject`, `Date`). | `assets/preview-cover-page.png` |
-| **Part I: Lab Report** | `LAB REPORT` (`18pt` banner), `1. Objectives` (underlined bold labels), `2. Theory` (`12pt` underlined subsections + borderless shaded Summary Table), breathing-room spacers, and `3. Conclusion` written in clear, student-friendly English. | `assets/preview-lab-report.png` |
-| **Part II: Lab Tasks** | `LAB TASKS` (`18pt` banner) followed by every Class Task & Home Task (`16pt`), `Task Objective` & `Step by Step Solution` (`14pt`), auto-scaled **Code** cards (split cleanly at function boundaries with continuous line numbers), **Output** terminal/browser/EMU8086 cards, and optional **Tree/Heap Diagrams** + observation Q&As. | `assets/preview-code-output.png` |
-
-<!-- Uncomment these image tags once you drop your screenshots into assets/ -->
-<!--
-| Cover Page | Lab Report & Summary Table | Code, Output & Diagrams |
-| :---: | :---: | :---: |
-| ![Cover Page Preview](./assets/preview-cover-page.png) | ![Lab Report Preview](./assets/preview-lab-report.png) | ![Code and Output Preview](./assets/preview-code-output.png) |
--->
-
----
-
-## Key Features
-
-- **Zero-Dependency OpenXML Word Engine (`tools/docx-builder.js`)**: Generates every required OpenXML file (`document.xml`, `styles.xml`, `fontTable.xml`, relationships, and embedded media) from scratch using plain Node.js — no `npm install` needed.
-- **Full Multi-Subject Coverage (DSA C++, Web Tech, COAL 8086)**:
-  - **DSA (C++ in VS Code)**: Rendered 100% programmatically in `tools/render-code-cards.ps1` (One Dark Pro editor with multi-card splitting, PowerShell terminal, and Binary Tree / AVL / Heap diagrams — no base PNG required).
-  - **Web Technologies (HTML, CSS, Bootstrap, JS, PHP)**: Rendered 100% programmatically via `tools/render-code-cards.ps1` (VS Code Dark+ HTML/PHP/JS) and `tools/render-browser-card.ps1` (Chrome Live Server / XAMPP window — no base PNG required).
-  - **COAL (8086 Assembly in EMU8086)**: Uses `tools/render-emu8086-card.ps1` with `assets/emu8086_base.png` to paint syntax-highlighted `.asm` code, all 13 live registers (`AX`–`ES`), and terminal output.
-- **Smart Multi-Card Code Splitting**: Automatically slices long source files at function boundaries with continuous line numbers so code never shrinks to unreadable tiny text inside Word.
-- **Built-In Quality & Compliance Guardrails**: Enforces zero dashes, zero page/paragraph/table borders, zero headers/footers, exclusive pure black Times New Roman typography, and optional zero-comma or zero-underline modes.
-- **Windows File-Lock Safe Packaging**: Automatically saves a backup `.docx` copy if Microsoft Word currently has your target file open.
-- **Bonus Editorial PowerPoint Toolkit**: Includes a 4-surface editorial `.pptx` builder (`tools/ppt-builder.py`) and WebP showcase archiver (`tools/archive-ppt.ps1`).
-
----
-
-## Repository Structure
-
-The repository is intentionally kept **flat and easy to navigate** (maximum one folder deep):
+## Project Structure
 
 ```text
 Word-File-Skill/
-├── README.md                    # Project guide, showcase slots, and usage instructions
-├── SKILL.md                     # AI Agent Skill specification (single source of truth)
-├── .gitignore                   # Ignores build artifacts, __pycache__, and Word lock files
-├── assets/                      # Static templates & README reference screenshots
-│   ├── logo.jpeg                # Default cover-page emblem (swap with your university logo)
-│   └── emu8086_base.png         # Base EMU8086 UI frame for Assembly lab cards
-└── tools/                       # Clean, single-purpose reusable scripts
-    ├── docx-builder.js          # Zero-dependency OpenXML Word (.docx) builder & validator
-    ├── pack-docx.ps1            # Windows PS 5.1-safe OpenXML folder -> .docx ZIP packager
-    ├── verify-docx.ps1          # Post-packaging .docx verifier (dashes, borders, fonts, media)
-    ├── render-code-cards.ps1    # VS Code editor cards, Terminal cards, & Tree/Heap diagrams
-    ├── render-emu8086-card.ps1  # EMU8086 Assembly card renderer (code + all 13 registers + output)
-    ├── render-browser-card.ps1  # Chrome Live Server / XAMPP browser output card helper
-    ├── ppt-builder.py           # Editorial PowerPoint (.pptx) builder helpers
-    └── archive-ppt.ps1          # PowerPoint -> WebP slide & full-deck showcase exporter
+├── assets/
+│   ├── logo.jpeg                 # Default cover-page university emblem
+│   └── emu8086_base.png          # Base EMU8086 frame for 8086 Assembly cards
+├── tools/
+│   ├── docx-builder.js           # Zero-dependency OpenXML Word (.docx) builder
+│   ├── pack-docx.ps1             # OpenXML folder -> .docx packager (lock-safe)
+│   ├── verify-docx.ps1           # Post-build .docx compliance verifier
+│   ├── render-code-cards.ps1     # VS Code, Terminal, and Tree/Heap card renderer
+│   ├── render-emu8086-card.ps1   # EMU8086 code, registers, and output renderer
+│   ├── render-browser-card.ps1   # Chrome Live Server / XAMPP preview renderer
+│   ├── ppt-builder.py            # Editorial PowerPoint (.pptx) helper toolkit
+│   └── archive-ppt.ps1           # PowerPoint -> WebP slide & full-deck exporter
+├── SKILL.md                      # AI agent skill specification & formatting rules
+└── README.md                     # This file
 ```
-
----
 
 ## Quick Start
 
-### Option 1: Use as an AI Agent Skill
-Clone this repository into your workspace or global agent skills directory:
+### Use as an Agent Skill
+
+Clone the repository into your workspace or global skills folder so your agent automatically loads [`SKILL.md`](./SKILL.md):
 
 ```bash
 git clone https://github.com/nomanarshad4/Word-File-Skill.git
 ```
 
-Because [`SKILL.md`](./SKILL.md) sits directly at the repository root, your AI coding agent will automatically read the workflow, formatting standard, and tool paths.
+### Package & Verify a Built Word Package
 
-### Option 2: Run the Tools Directly
-
-#### 1. Render Code & Terminal Cards (PowerShell)
 ```powershell
-. .\tools\render-code-cards.ps1
+# Package an OpenXML build folder into a .docx file
+powershell -ExecutionPolicy Bypass -File .\tools\pack-docx.ps1 -SourceDir .\build_pkg -TargetDocx .\Lab_Report.docx
 
-New-VSCodeEditorCard `
-    -OutputPath "screenshots/task1_code.png" `
-    -FileName "task1.cpp" `
-    -Lines (Get-Content "code/task1.cpp") `
-    -Language "cpp"
-
-New-TerminalOutputCard `
-    -OutputPath "screenshots/task1_output.png" `
-    -Command "g++ task1.cpp -o task1; .\task1" `
-    -OutputLines @("Result: 42", "Status: PASSED")
+# Verify formatting compliance and embedded media count
+powershell -ExecutionPolicy Bypass -File .\tools\verify-docx.ps1 -DocxPath .\Lab_Report.docx -ExpectedMedia 1
 ```
 
-#### 2. Build the OpenXML Word Package (Node.js)
-```javascript
-const { createDocumentBuilder } = require('./tools/docx-builder');
+For full API usage (`render-code-cards.ps1`, `docx-builder.js`, and PowerPoint helpers), see [`SKILL.md`](./SKILL.md).
 
-const doc = createDocumentBuilder();
+## Supported Subjects
 
-doc.addCoverPage({
-    university: 'NASTP INSTITUTE OF INFORMATION TECHNOLOGY',
-    degree: 'BS COMPUTER SCIENCE',
-    logoPath: './assets/logo.jpeg',
-    submittedTo: 'Instructor Name',
-    submittedBy: 'Student Name',
-    rollNo: 'F2025CS006',
-    subject: 'Data Structures and Algorithms Lab',
-    date: '15/12/2026'
-});
-
-doc.addPartBanner('LAB REPORT');
-doc.addMainHeading('1. Objectives');
-doc.addObjective(1, 'Core Goal', 'Build and verify a clean lab solution step by step.');
-doc.addSpacer();
-
-doc.addMainHeading('2. Theory');
-doc.addTheorySubHeading('2.1 Summary Table');
-doc.addSpacer();
-doc.addBorderlessTable([
-    ['Concept', 'Purpose', 'Complexity'],
-    ['Array Queue', 'Stores items in first in first out order', 'O(1) enqueue and dequeue']
-]);
-
-doc.writePackage('./build_pkg');
-```
-
-#### 3. Package & Verify the `.docx` File (PowerShell)
-```powershell
-# Zip the OpenXML folder into a .docx file
-powershell -ExecutionPolicy Bypass -File .\tools\pack-docx.ps1 `
-    -SourceDir .\build_pkg `
-    -TargetDocx .\Lab_Report.docx
-
-# Verify 0 dashes, 0 borders, 0 headers/footers, pure black Times New Roman, and media count
-powershell -ExecutionPolicy Bypass -File .\tools\verify-docx.ps1 `
-    -DocxPath .\Lab_Report.docx `
-    -ExpectedMedia 1
-```
-
----
+| Subject | Renderer | Visual Output |
+| :--- | :--- | :--- |
+| **DSA (C++)** | `tools/render-code-cards.ps1` | VS Code One Dark Pro cards, PowerShell terminal, Tree/Heap diagrams |
+| **Web Technologies** | `tools/render-code-cards.ps1` + `render-browser-card.ps1` | VS Code Dark+ HTML/CSS/JS/PHP cards and Chrome preview cards |
+| **COAL (8086 Assembly)** | `tools/render-emu8086-card.ps1` | EMU8086 `.asm` code, all 13 live registers (`AX`–`ES`), and output |
 
 ## Requirements
 
-- **Word Document Pipeline**: Windows PowerShell 5.1+ (built into Windows) and **Node.js** (v14+, zero `npm` packages required).
-- **PowerPoint Tools (Optional)**: Python 3.9+ with `python-pptx`, `matplotlib`, `numpy`, and `Pillow` (plus Microsoft PowerPoint installed on Windows for COM slide export in `tools/archive-ppt.ps1`).
-
----
-
-## License
-
-Released under the [MIT License](https://opensource.org/licenses/MIT).
+- **Word Pipeline:** Windows PowerShell 5.1+ and Node.js v14+ (no `npm install` required).
+- **PowerPoint Helpers (Optional):** Python 3.9+ (`python-pptx`, `matplotlib`, `numpy`, `Pillow`) and Microsoft PowerPoint on Windows for `archive-ppt.ps1`.
